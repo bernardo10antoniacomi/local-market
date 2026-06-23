@@ -5,15 +5,17 @@
 }
 
 body{
-    font-family: sans-serif !important;
+    font-family: "Inter", sans-serif !important;
     width: 100vw;
     height: auto;
-    overflow: hidden;
-    padding: 20px;                                         
+    overflow-x: hidden;
+    padding: 20px;
 }
 
 .wrap{
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     width: 100%;
     height: auto;
