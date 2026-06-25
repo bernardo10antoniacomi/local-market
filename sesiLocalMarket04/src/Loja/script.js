@@ -1,11 +1,10 @@
 let produtos 
 
 window.onload = function(){
-    var storeUser = localStorage.getItem("usuario")
-    var user = JSON.parse(storeUser)
+    var storedUser = localStorage.getItem("usuario")
+    var user = JSON.parse(storedUser)
     var dataEntrada = new Date(user.dataEntrada)
-
-    var dataFormatada = dataEntrada.toLocaleDateString("pt-BR", {
+    var dataFormatada = dataEntrada.toLocaleString("pt-BR", {
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
@@ -32,8 +31,8 @@ document.addEventListener("DOMContentLoaded", function(){
                         <img src="${produto.imagem}" class="card-img-top" alt="${produto.desc}">
                         <div class="card-body">
                             <h5 class="card-title">${produto.desc}</h5>
-                            <p class="card-text">Salário: R$${produto.sal}</p>
-                            <a href="#" class="btn btn-primary">Go somewhere</a>
+                            <p class="card-text">Salário: R$${produto.preco}</p>
+                            <a href="#" class="btn btn-primary adicionar" data-indice="${index}">Adicionar ao Carrinho</a>
                         </div>
                     </div>
                 `
@@ -44,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
     document.getElementById("produtos-container").addEventListener("click", function(event){
         const btn = event.target.closest(".adicionar")
-        if (!btn) return
+        if(!btn) return
 
         const indexDoProduto = btn.dataset.indice
         const produtoSelecionado = produtos[indexDoProduto]
